@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>총무 서류 도우미</title>
+<link rel="manifest" href="manifest.json"><link rel="icon" href="icon.png"><link rel="apple-touch-icon" href="icon.png"><meta name="robots" content="noindex">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#10142a);--ink:light-dark(#141a33,#eef0fb);--sub:light-dark(#566085,#aab3d6);--line:light-dark(#cfd6ea,#38406a);--soft:light-dark(#eef2fd,#1b2145);--blue:#2446b8;--act:light-dark(#2446b8,#93aaff);--on:light-dark(#fff,#0c1230);--red:light-dark(#c81e2c,#ff8f95)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.55 'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;overflow-x:clip;word-break:keep-all;overflow-wrap:anywhere}
+h1,h2,p{margin:0}h1{font-size:28px;line-height:1.25}h2{font-size:21px;margin:32px 0 10px}
+.sub{color:var(--sub);font-size:16px}.red{color:var(--red)}.n{font-variant-numeric:tabular-nums}
+button,input,select,textarea{font:inherit;color:inherit}
+button,.btn{min-height:56px;border:1px solid var(--sub);border-radius:8px;background:var(--bg);padding:10px 16px;cursor:pointer;display:block;width:100%;text-align:center}
+.go{background:var(--act);color:var(--on);border-color:transparent;font-weight:700;font-size:20px}
+:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+input,select,textarea{width:100%;min-height:56px;border:1px solid var(--sub);border-radius:8px;background:var(--bg);padding:10px 12px;margin-top:6px}
+input[type=checkbox],input[type=radio]{width:26px;height:26px;min-height:0;margin:0;accent-color:var(--act);flex:none}
+label{display:block;font-weight:700;margin-top:22px}label>input,label>select,label>textarea{font-weight:400}
+.money{font-size:28px;font-weight:700!important}
+main{max-width:760px;margin:auto;padding:20px 16px 60px}
+header{background:var(--blue);color:#fff;padding:18px 16px 26px}header>div{max-width:760px;margin:auto}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px}.top button{width:auto;background:none;color:#fff;border-color:#ffffff80;min-height:48px;font-size:16px}
+.big{font-size:clamp(38px,11vw,58px);font-weight:700;line-height:1.15;font-variant-numeric:tabular-nums}.big small{font-size:.45em}
+.bar{height:14px;border-radius:3px;background:#ffffff33;margin:12px 0 8px;overflow:hidden}.bar i{display:block;height:100%;background:#fff}
+.docs{display:grid;gap:10px}.docs button{display:grid;grid-template-columns:52px 1fr;gap:0 14px;align-items:center;text-align:left;padding:12px}.docs svg{width:52px;height:52px;grid-row:1/3}.docs b{font-size:20px;align-self:end}.docs span{font-size:16px;align-self:start}.docs span:not(.red){color:var(--sub)}
+ul{list-style:none;margin:0;padding:0;border-top:2px solid var(--ink)}li{border-bottom:1px solid var(--line)}
+.row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 12px;border:0;border-radius:0;padding:12px 2px;text-align:left;background:none;min-height:0}.row b:nth-child(2){text-align:right}.row span{font-size:16px;color:var(--sub)}.row span:last-child{text-align:right}
+.chk{display:flex;gap:12px;align-items:center;margin:0;padding:12px 2px;font-weight:400;cursor:pointer}.chk span{flex:1}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.chips button{width:auto;min-height:46px;padding:6px 14px;font-size:16px}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}.seg button[aria-pressed=true]{border:2px solid var(--act);background:var(--soft);font-weight:700}
+.up{border:2px dashed var(--act);background:var(--soft);border-radius:8px;text-align:center;padding:22px 12px;cursor:pointer;margin-top:8px}.up input{position:absolute;opacity:0;width:1px;height:1px;min-height:0}
+.up:focus-within{outline:3px solid var(--red)}
+.pics{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px;margin-top:10px}.pics img{width:100%;height:160px;object-fit:contain;background:var(--soft);display:block}.pics div div{display:grid;grid-template-columns:1fr 1fr;gap:4px}.pics button{min-height:46px;padding:4px;font-size:16px}
+.act{display:grid;gap:10px;margin-top:28px}.note{background:var(--soft);padding:14px;border-radius:8px;margin-top:14px}
+.paper{overflow-x:auto}.paper .land{min-width:640px}.paper canvas{width:100%;height:auto;display:block;background:#fff;border:1px solid var(--line);margin-top:12px}
+.back{width:auto;min-height:48px;margin-bottom:14px;display:inline-block}
+details{margin-top:18px}summary{padding:12px 0;color:var(--act);cursor:pointer;font-weight:700}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+dialog{border:0;border-radius:12px;padding:22px;width:min(480px,calc(100vw - 28px));background:var(--bg);color:var(--ink)}dialog::backdrop{background:#0a0f2ab0}
+#toast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:14px 20px;border-radius:8px;width:max-content;max-width:calc(100vw - 32px);z-index:9}#toast:empty{display:none}
+#print{display:none}
+@media print{body>*{display:none!important}body>#print{display:block!important}#print img{display:block;width:100%;height:99vh;object-fit:contain;break-after:page}#print img:last-child{break-after:auto}body{background:#fff}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div id="app"><p style="padding:40px 16px;text-align:center">불러오는 중입니다…</p></div>
+<dialog id="dlg"></dialog><div id="toast" role="status" aria-live="polite"></div><div id="print"></div>
+<script src="app.js"></script>
+</body>
+</html>
